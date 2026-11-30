@@ -1,8 +1,15 @@
 version: 2
 sources:
   - name: raw
-    description: ข้อมูล Nrthwind ที่โหลกจาก CSV
+    description: ข้อมูล Northwind ที่โหลกจาก CSV
     schema: raw
-    table:
-    - name: suppliers
-      description: ผู้จำหน่ายสินค้า
+    tables:
+      - name: suppliers
+        description: ผู้จำหน่ายสินค้า
+      - name: customer
+        description: ลูกค้ารายวัน
+      - name: employees
+        description: รายชื่อลูกจ้าง
+      - name: shippers
+        description: รายชื่อพนักงานขนส่ง
+
