@@ -9,7 +9,7 @@ SELECT
     reorder_level,                                  
     target_level,                                   
     quantity_per_unit,                              
-    discontinue::BOOLEAN AS discontinued,                                   
+    discontinued::BOOLEAN AS discontinued,                                   
     minimum_reorder_quantity,                       
     CASE
         WHEN category LIKE 'Dairy%' THEN 'Dairy products'
