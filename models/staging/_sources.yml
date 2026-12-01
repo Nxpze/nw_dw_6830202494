@@ -12,4 +12,8 @@ sources:
         description: รายชื่อลูกจ้าง
       - name: shippers
         description: รายชื่อพนักงานขนส่ง
+      - name: products
+        description: รายสินค้าแยกรายการ
+      - name: orders
+        description: รายการสั่งซื้อ
 

@@ -28,15 +28,15 @@
 
 | โมเดล | กติกาการแปลงเฉพาะตาราง | คีย์ที่ต้องไม่ซ้ำ | จำนวนแถว |
 |---|---|---|---|
-| `stg_customers` | `id` → `customer_id` · ตัดแถวที่ซ้ำกันทั้งแถวออก | `customer_id` | 29 (raw มี 30) |
-| `stg_employees` | `id` → `employee_id` | `employee_id` | 9 |
-| `stg_suppliers` | `id` → `supplier_id` <br> `company` → `supplier_company` | `supplier_id` | 10 |
-| `stg_shippers` | `id` → `shipper_id` · `company` → `shipper_company` | `shipper_id` | 3 |
-| `stg_products` | `id` → `product_id` · `supplier_ids` ที่มีหลายรหัส (เช่น `2;6`) ให้ใช้รหัสแรกเป็น `supplier_id` · `discontinued` เป็น `boolean` · หมวด `Dairy \`dl_northwind\`.\`products\`` แก้เป็น `Dairy products` | `product_id` | 45 |
-| `stg_orders` | เพิ่ม `source_system` = `current` · `id` → `order_id` · `order_date`, `shipped_date`, `paid_date` เป็นข้อความรูป เดือน/วัน/ปี ให้แปลงเป็น `date` · `status_id` → `order_status_id` | `order_id` | 48 |
-| `stg_order_details` | เพิ่ม `source_system` = `current` · `id` → `order_detail_id` · `discount` เป็นทศนิยม · `date_allocated` เป็น `date` | `order_detail_id` | 58 |
-| `stg_legacy_orders` | เพิ่ม `source_system` = `legacy` · คอลัมน์ผลลัพธ์เหมือน `stg_orders` ทุกตัว · วันที่เป็นรูป ปี-เดือน-วัน อยู่แล้ว | `order_id` | 830 |
-| `stg_legacy_order_details` | เพิ่ม `source_system` = `legacy` · คอลัมน์ผลลัพธ์เหมือน `stg_order_details` ทุกตัว | `order_detail_id` | 2,155 |
+| `stg_customers` | - `id` → `customer_id` · ตัดแถวที่ซ้ำกันทั้งแถวออก | `customer_id` | 29 (raw มี 30) |
+| `stg_employees` | - `id` → `employee_id` | `employee_id` | 9 |
+| `stg_suppliers` | - `id` → `supplier_id` <br> - `company` → `supplier_company` | `supplier_id` | 10 |
+| `stg_shippers` | - `id` → `shipper_id` <br> - `company` → `shipper_company` | `shipper_id` | 3 |
+| `stg_products` | - `id` → `product_id` <br> - `supplier_ids` ที่มีหลายรหัส (เช่น `2;6`) ให้ใช้รหัสแรกเป็น `supplier_id` <br> - `discontinued` เป็น `boolean` <br> - หมวด "Dairy `dl_northwind`.`products`" แก้เป็น `Dairy products` | `product_id` | 45 |
+| `stg_orders` | - เพิ่ม `source_system` = `current` <br> - `id` → `order_id` <br> - `order_date`, `shipped_date`, `paid_date` เป็นข้อความรูป เดือน/วัน/ปี ให้แปลงเป็น `date` <br> - `status_id` → `order_status_id` | `order_id` | 48 |
+| `stg_order_details` | เพิ่ม `source_system` = `current` <br> - `id` → `order_detail_id` <br> - `discount` เป็นทศนิยม <br> - `date_allocated` เป็น `date` | `order_detail_id` | 58 |
+| `stg_legacy_orders` | - เพิ่ม `source_system` = `legacy` <br> - คอลัมน์ผลลัพธ์เหมือน `stg_orders` ทุกตัว · วันที่เป็นรูป ปี-เดือน-วัน อยู่แล้ว | `order_id` | 830 |
+| `stg_legacy_order_details` | - เพิ่ม `source_system` = `legacy` <br> - คอลัมน์ผลลัพธ์เหมือน `stg_order_details` ทุกตัว | `order_detail_id` | 2,155 |
 
 ## ชั้น warehouse
 
