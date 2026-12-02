@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_customer
+    colomns:
+      - name: customer_key      # surrogate key
+        data_test: [unique, not_null]
+      - name: customer_id       # รหัสจากระบบต้นทาง: ลูกค้า 1 รายต้องมีแถวเดียว
+        data_test: [unique, not_null]
+  - name: dim_employee
+    colomns:
+      - name: employee_key      # surrogate key
+        data_test: [unique, not_null]
+      - name: employee_id       # รหัสจากระบบต้นทาง: ลูกจ้าง 1 รายต้องมีแถวเดียว
+        data_test: [unique, not_null]
+  - name: dim_product
+    colomns:
+      - name: product_key      # surrogate key
+        data_test: [unique, not_null]
+      - name: product_id       # รหัสจากระบบต้นทาง: ลูกจ้าง 1 รายต้องมีแถวเดียว
+        data_test: [unique, not_null]
+  - name: dim_date
+    colomns:
+      - name: date_key      # surrogate key
+        data_test: [unique, not_null]
