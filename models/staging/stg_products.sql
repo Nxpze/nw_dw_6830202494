@@ -16,4 +16,4 @@ SELECT
         ELSE category
     END AS category,                                       
     attachments
-FROM {{ source('raw', 'products') }}               
+FROM {{ source('raw', 'products') }}   

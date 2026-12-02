@@ -16,4 +16,10 @@ sources:
         description: รายสินค้าแยกรายการ
       - name: orders
         description: รายการสั่งซื้อ
+      - name: order_details
+        description: รายละเอียดรายการสั่งซื้อ
+      - name: legacy_orders
+        description: คำสั่งซื้อเดิม
+      - name: legacy_order_details
+        description: รายละเอียดรายการสั่งซื้อเดิม
 
