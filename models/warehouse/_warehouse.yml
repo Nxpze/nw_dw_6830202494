@@ -2,24 +2,72 @@ version: 2
 
 models:
   - name: dim_customer
-    colomns:
+    columns:
       - name: customer_key      # surrogate key
         data_test: [unique, not_null]
       - name: customer_id       # รหัสจากระบบต้นทาง: ลูกค้า 1 รายต้องมีแถวเดียว
         data_test: [unique, not_null]
   - name: dim_employee
-    colomns:
+    columns:
       - name: employee_key      # surrogate key
         data_test: [unique, not_null]
       - name: employee_id       # รหัสจากระบบต้นทาง: ลูกจ้าง 1 รายต้องมีแถวเดียว
         data_test: [unique, not_null]
   - name: dim_product
-    colomns:
+    columns:
       - name: product_key      # surrogate key
         data_test: [unique, not_null]
       - name: product_id       # รหัสจากระบบต้นทาง: ลูกจ้าง 1 รายต้องมีแถวเดียว
         data_test: [unique, not_null]
   - name: dim_date
-    colomns:
+    columns:
       - name: date_key      # surrogate key
         data_test: [unique, not_null]
+  - name: dim_shipper
+    columns:
+      - name: shipper_key
+        data_tests: [unique, not_null]
+
+  - name: fact_sales
+    columns:
+      - name: source_system
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [current, legacy]
+      - name: order_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+# เขียน customer_key, employee_key, product_key, shipper_key ในรูปแบบเดียวกัน
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: employee_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: employee_key
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: shipper_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_shipper')
+                field: shipper_key
