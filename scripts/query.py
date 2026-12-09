@@ -3,6 +3,7 @@
 
     python scripts/query.py "SELECT * FROM warehouse.dim_product LIMIT 5"
     python scripts/query.py queries/q1_revenue_by_category_month.sql
+    python scripts/query.py q2
 """
 import sys
 from pathlib import Path
@@ -21,7 +22,8 @@ def main() -> None:
         sys.exit(__doc__)
 
     arg = sys.argv[1]
-    sql = Path(arg).read_text(encoding="utf-8") if arg.endswith(".sql") else arg
+    sql_path = Path(arg)
+    sql = sql_path.read_text(encoding="utf-8") if arg.endswith(".sql") or sql_path.is_file() else arg
 
     # read_only=True: เปิดอ่านอย่างเดียว จึงไม่ไปล็อกไฟล์ขณะที่โปรแกรมอื่นใช้งานอยู่
     con = duckdb.connect(str(DB_PATH), read_only=True)
