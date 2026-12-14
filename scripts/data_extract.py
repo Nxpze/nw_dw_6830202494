@@ -26,6 +26,7 @@ SOURCES = {
 "products": "raw/products.csv",
 "shippers": "raw/shippers.csv",
 "suppliers": "raw/suppliers.csv",
+"research": "raw/research.csv",
 # แหล่ง B: ระบบขายเดิม (มีเฉพาะใบสั่งซื้อและรายการสินค้า)
 "legacy_orders": "legacy/orders.csv",
 "legacy_order_details": "legacy/order_details.csv",
