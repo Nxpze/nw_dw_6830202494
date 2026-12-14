@@ -5,6 +5,7 @@ venv/
 # ไฟล์ฐานข้อมูลที่สร้างขึ้นโดย DuckDB
 *.duckdb
 *.duckdb.wal
+*.db
 
 # สิ่งที่สร้างขึ้นโดย dbt
 target/
